@@ -9,7 +9,7 @@ const CATEGORIES = [
   { id: 'first-contact', label: 'First Contact' },
 ];
 
-function CatalogSection({ movies }) {
+function CatalogSection({ movies, watchlist = [], onToggleWatchlist }) {
   const [selectedCategory, setSelectedCategory] = useState('all');
   const [searchQuery, setSearchQuery] = useState('');
 
@@ -39,6 +39,7 @@ function CatalogSection({ movies }) {
           {CATEGORIES.map((category) => (
             <button
               key={category.id}
+              type="button"
               className={`filter-btn ${selectedCategory === category.id ? 'active' : ''}`}
               onClick={() => setSelectedCategory(category.id)}
             >
@@ -59,6 +60,10 @@ function CatalogSection({ movies }) {
               rating={film.ocena}
               description={film.opis}
               image={film.zdjecie}
+              isWatchlisted={watchlist.includes(film.id)}
+              onToggleWatchlist={
+                onToggleWatchlist ? () => onToggleWatchlist(film.id) : undefined
+              }
             />
           ))}
         </div>

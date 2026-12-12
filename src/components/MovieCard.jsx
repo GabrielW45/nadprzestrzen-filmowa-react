@@ -1,4 +1,13 @@
-function MovieCard({ title, year, badge, rating, description, image }) {
+function MovieCard({
+  title,
+  year,
+  badge,
+  rating,
+  description,
+  image,
+  isWatchlisted = false,
+  onToggleWatchlist,
+}) {
   return (
     <article className="movie-card">
       <div className="movie-poster-wrap">
@@ -25,6 +34,19 @@ function MovieCard({ title, year, badge, rating, description, image }) {
         <p style={{ fontSize: '0.85rem', color: 'var(--muted-text)' }}>
           {description}
         </p>
+
+        {onToggleWatchlist && (
+          <button
+            type="button"
+            className="btn btn-small"
+            onClick={onToggleWatchlist}
+            style={{
+              backgroundColor: isWatchlisted ? 'var(--gold-color)' : 'var(--accent-color)',
+            }}
+          >
+            {isWatchlisted ? '✓ Na liście do obejrzenia' : '+ Chcę obejrzeć'}
+          </button>
+        )}
       </div>
     </article>
   );

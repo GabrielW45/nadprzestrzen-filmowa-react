@@ -1,6 +1,6 @@
 import { useState } from 'react';
 
-function Header({ lightTheme, onToggleTheme }) {
+function Header({ lightTheme, onToggleTheme, watchlistCount = 0 }) {
   const [menuOpen, setMenuOpen] = useState(false);
 
   const handleLinkClick = () => {
@@ -14,14 +14,6 @@ function Header({ lightTheme, onToggleTheme }) {
       </div>
 
       <nav>
-        <button
-          className="menu-toggle"
-          aria-label="Otwórz menu"
-          onClick={() => setMenuOpen((prev) => !prev)}
-        >
-          {menuOpen ? '✕' : '☰'}
-        </button>
-
         <ul className={`nav-links ${menuOpen ? 'open' : ''}`}>
           <li><a href="#katalog" onClick={handleLinkClick}>Katalog</a></li>
           <li><a href="#postacie" onClick={handleLinkClick}>Postacie</a></li>
@@ -31,13 +23,32 @@ function Header({ lightTheme, onToggleTheme }) {
         </ul>
       </nav>
 
-      <button
-        id="theme-toggle"
-        aria-label="Zmień motyw"
-        onClick={onToggleTheme}
-      >
-        {lightTheme ? '☀️' : '🌘'}
-      </button>
+      <div className="header-actions">
+        <span
+          className="watchlist-badge"
+          title="Liczba filmów na liście Chcę obejrzeć"
+        >
+          🎬 <span className="watchlist-label">Do obejrzenia:</span> {watchlistCount}
+        </span>
+
+        <button
+          type="button"
+          id="theme-toggle"
+          aria-label="Zmień motyw"
+          onClick={onToggleTheme}
+        >
+          {lightTheme ? '☀️' : '🌘'}
+        </button>
+
+        <button
+          type="button"
+          className="menu-toggle"
+          aria-label="Otwórz menu"
+          onClick={() => setMenuOpen((prev) => !prev)}
+        >
+          {menuOpen ? '✕' : '☰'}
+        </button>
+      </div>
     </header>
   );
 }
