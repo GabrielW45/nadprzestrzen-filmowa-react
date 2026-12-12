@@ -1,35 +1,52 @@
+import { useState, useEffect } from 'react';
 import './style.css';
-import { katalogFilmow, postacieSF, nadchodzacePremiery } from './data/dane';
+import Header from './components/Header';
+import Hero from './components/Hero';
+import MovieCard from './components/MovieCard';
+import Footer from './components/Footer';
+import { katalogFilmow } from './data/dane';
 
 function App() {
+  const [lightTheme, setLightTheme] = useState(false);
+
+  useEffect(() => {
+    if (lightTheme) {
+      document.body.classList.add('light-theme');
+    } else {
+      document.body.classList.remove('light-theme');
+    }
+  }, [lightTheme]);
+
   return (
-    <div style={{ padding: '2rem', maxWidth: '900px', margin: '0 auto', textAlign: 'center' }}>
-      <header style={{ justifyContent: 'center', marginBottom: '2rem', borderRadius: '10px' }}>
-        <div className="logo">
-          <h1>NADPRZESTRZEŃ FILMOWA // REACT</h1>
-        </div>
-      </header>
+    <>
+      <Header
+        lightTheme={lightTheme}
+        onToggleTheme={() => setLightTheme((prev) => !prev)}
+      />
 
       <main>
-        <h2>Środowisko React + Vite uruchomione poprawnie</h2>
-        <p style={{ color: 'var(--muted-text)', marginBottom: '2rem' }}>
-          Załadowano dane z bazy: <strong>{katalogFilmow.length}</strong> filmów,{' '}
-          <strong>{postacieSF.length}</strong> postaci oraz{' '}
-          <strong>{nadchodzacePremiery.length}</strong> nadchodzących premier.
-        </p>
+        <Hero />
 
-        {/* Test wczytywania grafik i stylów z poprzedniego projektu */}
-        <div className="hero-quote-container">
-          <div className="hero-quote-text">
-            <blockquote>„Widziałem rzeczy, którym wy, ludzie, nie uwierzylibyście...”</blockquote>
-            <cite>— Blade Runner (1982) | Test zasobów z folderu public/zdjecia/</cite>
+        <section id="katalog" className="catalog-section">
+          <h2>Katalog Filmów SF (Podgląd komponentu MovieCard)</h2>
+          <div className="movies-grid">
+            {katalogFilmow.slice(0, 3).map((film) => (
+              <MovieCard
+                key={film.id}
+                title={film.tytul}
+                year={film.rok}
+                badge={film.kategoria}
+                rating={film.ocena}
+                description={film.opis}
+                image={film.zdjecie}
+              />
+            ))}
           </div>
-          <div className="hero-quote-img-wrap">
-            <img src="zdjecia/blade_runner_quote.jpg" alt="Blade Runner w deszczu" />
-          </div>
-        </div>
+        </section>
       </main>
-    </div>
+
+      <Footer />
+    </>
   );
 }
 
