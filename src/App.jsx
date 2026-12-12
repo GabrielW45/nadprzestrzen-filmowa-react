@@ -2,12 +2,17 @@ import { useState, useEffect } from 'react';
 import './style.css';
 import Header from './components/Header';
 import Hero from './components/Hero';
-import MovieCard from './components/MovieCard';
+import CatalogSection from './components/CatalogSection';
+import CharactersSection from './components/CharactersSection';
 import Footer from './components/Footer';
-import { katalogFilmow } from './data/dane';
+import { katalogFilmow as domyslnyKatalog, postacieSF } from './data/dane';
 
 function App() {
   const [lightTheme, setLightTheme] = useState(false);
+  const [movies] = useState(() => {
+    const saved = localStorage.getItem('katalogFilmow');
+    return saved ? JSON.parse(saved) : domyslnyKatalog;
+  });
 
   useEffect(() => {
     if (lightTheme) {
@@ -26,23 +31,8 @@ function App() {
 
       <main>
         <Hero />
-
-        <section id="katalog" className="catalog-section">
-          <h2>Katalog Filmów SF (Podgląd komponentu MovieCard)</h2>
-          <div className="movies-grid">
-            {katalogFilmow.slice(0, 3).map((film) => (
-              <MovieCard
-                key={film.id}
-                title={film.tytul}
-                year={film.rok}
-                badge={film.kategoria}
-                rating={film.ocena}
-                description={film.opis}
-                image={film.zdjecie}
-              />
-            ))}
-          </div>
-        </section>
+        <CatalogSection movies={movies} />
+        <CharactersSection characters={postacieSF} />
       </main>
 
       <Footer />
